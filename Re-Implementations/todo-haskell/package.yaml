@@ -1,0 +1,40 @@
+name: todo-haskell
+version: 0.1.0.0
+author: "Ervin Balla"
+extra-source-files: []
+
+dependencies:
+  - base >= 4.7 && < 5
+  - time
+  - text
+  - containers
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - Todo
+  dependencies:
+    - base >= 4.7 && < 5
+    - time
+    - text
+    - containers
+
+executables:
+  todo:
+    main: Main.hs
+    source-dirs: app
+    ghc-options: -Wall
+    dependencies:
+      - todo-haskell
+
+tests:
+  todotest:
+    main: TodoTest.hs
+    source-dirs: test
+    ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
+    dependencies:
+      - todo-haskell
+      - base
+      - time
+      - text
+      - containers

@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  display: block;
+  height: 100vh;
+}
+
+.app {
+  display: flex;
+  width: 100%;
+}
+
+.sidebar {
+  width: 200px;
+  background: #f4f4f4;
+  padding: 1rem;
+}
+
+.main {
+  flex: 1;
+  padding: 1rem;
+}
+
+html, body, #root {
+  height: 100%;
+}

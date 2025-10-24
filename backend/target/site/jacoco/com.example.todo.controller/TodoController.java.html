@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TodoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TodoApp</a> &gt; <a href="index.source.html" class="el_package">com.example.todo.controller</a> &gt; <span class="el_source">TodoController.java</span></div><h1>TodoController.java</h1><pre class="source lang-java linenums">package com.example.todo.controller;
+
+import com.example.todo.model.Todo;
+import com.example.todo.model.User;
+import com.example.todo.repository.TodoRepository;
+import com.example.todo.repository.UserRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+import java.util.List;
+
+/**
+ * Controller for managing Todo entities.
+ */
+@RestController
+@RequestMapping(&quot;/api/todos&quot;)
+@CrossOrigin(origins = &quot;http://localhost:5173&quot;)
+public final class TodoController {
+
+    /**
+     * Repository for Todo entities.
+     */
+    private final TodoRepository repository;
+    /**
+     * Repository for User entities.
+     */
+    private final UserRepository userRepository;
+
+    /**
+     * Constructs a new TodoController.
+     *
+     * @param todoRepository     the Todo repository
+     * @param userRepo the User repository
+     */
+<span class="fc" id="L47">    public TodoController(TodoRepository todoRepository, UserRepository userRepo) {</span>
+<span class="fc" id="L48">        this.repository = todoRepository;</span>
+<span class="fc" id="L49">        this.userRepository = userRepo;</span>
+<span class="fc" id="L50">    }</span>
+
+
+    /**
+     * Retrieves todos for the authenticated user, optionally filtered by completion status and priority.
+     *
+     * @param status optional filter parameter: &quot;completed&quot;, &quot;incomplete&quot;, or null for all
+     * @param priority optional filter parameter: &quot;HIGH&quot;, &quot;MEDIUM&quot;, &quot;LOW&quot;, &quot;NONE&quot; for null priority, or null for all
+     * @return filtered list of todos
+     */
+    @GetMapping
+    public List&lt;Todo&gt; getAll(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String priority) {
+        
+<span class="fc" id="L65">        String username = SecurityContextHolder.getContext().getAuthentication().getName();</span>
+        
+        // Handle combined filtering by both status and priority
+<span class="pc bpc" id="L68" title="3 of 4 branches missed.">        if (status != null &amp;&amp; priority != null) {</span>
+            // Special case for &quot;NONE&quot; priority (null priority)
+<span class="nc bnc" id="L70" title="All 2 branches missed.">            if (priority.equals(&quot;NONE&quot;)) {</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">                if (status.equals(&quot;completed&quot;)) {</span>
+<span class="nc" id="L72">                    return repository.findByUser_UsernameAndCompletedAndPriorityIsNull(username, true);</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">                } else if (status.equals(&quot;incomplete&quot;)) {</span>
+<span class="nc" id="L74">                    return repository.findByUser_UsernameAndCompletedAndPriorityIsNull(username, false);</span>
+                }
+            } else {
+                // Normal case with specific priority value
+<span class="nc bnc" id="L78" title="All 2 branches missed.">                if (status.equals(&quot;completed&quot;)) {</span>
+<span class="nc" id="L79">                    return repository.findByUser_UsernameAndCompletedAndPriority(username, true, priority);</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">                } else if (status.equals(&quot;incomplete&quot;)) {</span>
+<span class="nc" id="L81">                    return repository.findByUser_UsernameAndCompletedAndPriority(username, false, priority);</span>
+                }
+            }
+        }
+        
+        // Handle filtering by status only
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">        if (status != null) {</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">            if (status.equals(&quot;completed&quot;)) {</span>
+<span class="nc" id="L89">                return repository.findByUser_UsernameAndCompleted(username, true);</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">            } else if (status.equals(&quot;incomplete&quot;)) {</span>
+<span class="nc" id="L91">                return repository.findByUser_UsernameAndCompleted(username, false);</span>
+            }
+        }
+        
+        // Handle filtering by priority only
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">        if (priority != null) {</span>
+            // Special case for &quot;NONE&quot; priority (null priority)
+<span class="nc bnc" id="L98" title="All 2 branches missed.">            if (priority.equals(&quot;NONE&quot;)) {</span>
+<span class="nc" id="L99">                return repository.findByUser_UsernameAndPriorityIsNull(username);</span>
+            } else {
+<span class="nc" id="L101">                return repository.findByUser_UsernameAndPriority(username, priority);</span>
+            }
+        }
+        
+        // Default: return all todos for the user
+<span class="fc" id="L106">        return repository.findByUser_Username(username);</span>
+    }
+
+    /**
+     * Creates a new todo for the authenticated user.
+     *
+     * @param todo the todo to create
+     * @return the created todo
+     */
+    @PostMapping
+    public Todo create(@RequestBody final Todo todo) {
+<span class="fc" id="L117">        String username = SecurityContextHolder.getContext().getAuthentication().getName();</span>
+<span class="fc" id="L118">        User user = userRepository.findByUsername(username)</span>
+<span class="pc" id="L119">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;User not found&quot;));</span>
+        // ✅ Normalize empty string priority to null
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">        if (&quot;&quot;.equals(todo.getPriority())) {</span>
+<span class="nc" id="L122">            todo.setPriority(null);</span>
+        }
+<span class="fc" id="L124">        todo.setUser(user);</span>
+<span class="fc" id="L125">        return repository.save(todo);</span>
+    }
+
+    /**
+     * Updates a todo_item belonging to the authenticated user.
+     *
+     * @param id          the ID of the todo_item
+     * @param updatedTodo the updated todo_item data
+     * @return the updated todo_item
+     */
+    @PutMapping(&quot;/{id}&quot;)
+    public Todo update(@PathVariable(&quot;id&quot;) final Long id, @RequestBody final Todo updatedTodo) {
+<span class="fc" id="L137">        String username = SecurityContextHolder.getContext().getAuthentication().getName();</span>
+
+<span class="fc" id="L139">        return repository.findById(id)</span>
+<span class="fc" id="L140">                .filter(todo -&gt; todo.getUser().getUsername().equals(username))</span>
+<span class="fc" id="L141">                .map(todo -&gt; {</span>
+<span class="fc" id="L142">                    todo.setCompleted(updatedTodo.isCompleted());</span>
+<span class="fc" id="L143">                    todo.setTitle(updatedTodo.getTitle());</span>
+<span class="fc" id="L144">                    todo.setDescription(updatedTodo.getDescription());</span>
+<span class="fc" id="L145">                    todo.setDate(updatedTodo.getDate());</span>
+<span class="fc" id="L146">                    todo.setFolder(updatedTodo.getFolder());</span>
+
+                    // ✅ Normalize empty string priority to null
+<span class="fc" id="L149">                    String priority = updatedTodo.getPriority();</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">                    todo.setPriority(&quot;&quot;.equals(priority) ? null : priority);</span>
+                    // Handle the priority field - Added for priority levels feature
+                    // todo.setPriority(updatedTodo.getPriority());
+<span class="fc" id="L153">                    return repository.save(todo);</span>
+                })
+<span class="fc" id="L155">                .orElseThrow(() -&gt;</span>
+<span class="fc" id="L156">                        new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Todo not found or unauthorized&quot;));</span>
+    }
+
+    /**
+     * Deletes a todo_item belonging to the authenticated user.
+     *
+     * @param id the ID of the todo_item
+     */
+    @DeleteMapping(&quot;/{id}&quot;)
+    public void deleteTodo(@PathVariable(&quot;id&quot;) final Long id) {
+<span class="fc" id="L166">        String username = SecurityContextHolder.getContext().getAuthentication().getName();</span>
+
+<span class="fc" id="L168">        Todo todo = repository.findById(id)</span>
+<span class="fc" id="L169">                .filter(t -&gt; t.getUser().getUsername().equals(username))</span>
+<span class="fc" id="L170">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L171">                        new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Todo not found or unauthorized&quot;));</span>
+
+<span class="fc" id="L173">        repository.delete(todo);</span>
+<span class="fc" id="L174">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

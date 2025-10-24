@@ -1,0 +1,56 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.38.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           todo-haskell
+version:        0.1.0.0
+author:         Ervin Balla
+maintainer:     Ervin Balla
+build-type:     Simple
+
+library
+  exposed-modules:
+      Todo
+  other-modules:
+      Paths_todo_haskell
+  hs-source-dirs:
+      src
+  build-depends:
+      base >=4.7 && <5
+    , containers
+    , text
+    , time
+  default-language: Haskell2010
+
+executable todo
+  main-is: Main.hs
+  other-modules:
+      Paths_todo_haskell
+  hs-source-dirs:
+      app
+  ghc-options: -Wall
+  build-depends:
+      base >=4.7 && <5
+    , containers
+    , text
+    , time
+    , todo-haskell
+  default-language: Haskell2010
+
+test-suite todotest
+  type: exitcode-stdio-1.0
+  main-is: TodoTest.hs
+  other-modules:
+      Paths_todo_haskell
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      base
+    , containers
+    , text
+    , time
+    , todo-haskell
+  default-language: Haskell2010

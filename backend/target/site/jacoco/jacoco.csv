@@ -1,0 +1,15 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+TodoApp,com.example.todo.controller,TodoController,100,143,23,5,18,35,16,9,2,9
+TodoApp,com.example.todo.controller,AuthController,42,96,13,11,13,18,11,5,1,3
+TodoApp,com.example.todo.controller,AdminController,0,5,0,0,0,2,0,2,0,2
+TodoApp,com.example.todo.config,SecurityConfig,0,73,0,0,0,14,0,9,0,9
+TodoApp,com.example.todo.security,CustomUserDetails,0,33,0,0,0,11,0,9,0,9
+TodoApp,com.example.todo.security,JwtUtil,19,122,3,3,10,40,4,6,1,6
+TodoApp,com.example.todo.security,JwtFilter,6,74,4,6,2,18,4,3,0,2
+TodoApp,com.example.todo.security,CustomUserDetailsService,0,21,0,0,0,4,0,3,0,3
+TodoApp,com.example.todo.dto,RegisterRequest,0,26,0,0,0,12,0,6,0,6
+TodoApp,com.example.todo.dto,LoginRequest,0,26,0,0,0,12,0,6,0,6
+TodoApp,com.example.todo.dto,AuthResponse,0,9,0,0,0,4,0,2,0,2
+TodoApp,com.example.todo.model,User,0,31,0,0,0,9,0,9,0,9
+TodoApp,com.example.todo.model,Todo,0,59,0,0,0,17,0,17,0,17
+TodoApp,com.example.todo,TodoApplication,5,3,0,0,2,1,1,1,1,1
